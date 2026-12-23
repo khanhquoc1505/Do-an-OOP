@@ -1,0 +1,58 @@
+@startuml
+skinparam classAttributeIconSize 0
+abstract class SanPham {
+  - maSP : string
+  - ten : string
+  - giaBan : double
+  - tonKho : int
+  + SanPham(ma, ten, gia, ton)
+  + {abstract} tinhDonGiaThucTe() : double
+  + {abstract} loaiSP() : string
+  + {abstract} thongTinThem() : string
+  + capNhatGia(double) : bool
+  + nhapThem(int) : bool
+  + giamTon(int) : bool
+  + hienThi() : void
+  + ~SanPham() <<virtual>>
+}
+class DoUong { - dungTichMl : int }
+class ThucPhamTuoi { - hanDung : string\n- phiBaoQuan : double }
+class DoGiaDung { - baoHanhThang : int\n- khuyenMaiPhanTram : double }
+SanPham <|-- DoUong
+SanPham <|-- ThucPhamTuoi
+SanPham <|-- DoGiaDung
+
+class ChiTietHoaDon {
+  - sp : SanPham*
+  - maSP, tenSP, loai : string
+  - soLuong : int
+  - donGia : double
+  + thanhTien() : double
+  + congThem(int) : void
+}
+class HoaDon {
+  - maHD : string
+  - trangThai : TrangThai
+  + themDong(SanPham*, int, string&) : bool
+  + thanhToan(string&) : bool
+  + huy(string&) : bool
+  + tongTien() : double
+  + xuatFile(string) : bool
+}
+class CuaHang {
+  - dsSanPham : vector<SanPham*>
+  - dsHoaDon : vector<HoaDon>
+  + themSanPham(SanPham*, string&) : bool
+  + timTheoMa/timTheoTen/locTheoGia/locTheoLoai
+  + sapXepTheoGia(bool) : void
+  + taoDonHang() : string
+  + themVaoDon / thanhToanDon / huyDon
+  + doanhThuTheoLoai() : map
+  + xuatHoaDon(...) : bool
+  + ~CuaHang()
+}
+CuaHang o-- "0..*" SanPham : so huu
+CuaHang *-- "0..*" HoaDon
+HoaDon *-- "1..*" ChiTietHoaDon
+ChiTietHoaDon ..> SanPham : tham chieu
+@enduml
